@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfólio de desenvolvimento Front-end. HTML, CSS e JavaScript.">
+<title>Portfólio | Desenvolvedor Front-end</title>
+
+<style>
+:root {
+  --bg: #090b10;
+  --panel: #10141d;
+  --border: #202735;
+  --primary: #477dff;
+  --text: #f1f4fa;
+  --muted: #929bad;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1080px, 90%);
+  margin: auto;
+}
+
+/* NAVEGAÇÃO */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9,11,16,.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+nav {
+  height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* INÍCIO */
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 90px 0;
+}
+
+.tag {
+  color: #79a0ff;
+  background: #152443;
+  border: 1px solid #253d69;
+  padding: 7px 13px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 67px);
+  line-height: 1.12;
+  letter-spacing: -3px;
+  max-width: 750px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 570px;
+  margin-top: 22px;
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  gap: 13px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 21px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid var(--border);
+  transition: .2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+/* SEÇÕES */
+
+section {
+  padding: 85px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-label {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 34px;
+  margin: 10px 0 35px;
+  letter-spacing: -1px;
+}
+
+.description {
+  color: var(--muted);
+  max-width: 680px;
+}
+
+/* HABILIDADES */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.skill {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 9px;
+  transition: .2s;
+}
+
+.skill:hover, .project:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.skill h3 {
+  font-size: 18px;
+  margin-bottom: 9px;
+}
+
+.skill p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* PROJETOS */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.project {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 27px;
+  transition: .2s;
+}
+
+.project-number {
+  color: var(--primary);
+  font-size: 12px;
+  margin-bottom: 17px;
+}
+
+.project h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-status {
+  display: inline-block;
+  margin-top: 22px;
+  color: #a9bfff;
+  background: #172442;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+/* SOBRE */
+
+.about-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 30px;
+  margin-top: 25px;
+}
+
+.about-box p {
+  color: var(--muted);
+}
+
+/* CONTATO */
+
+.contact-box {
+  border: 1px solid var(--border);
+  background: linear-gradient(120deg, #101827, #10141d);
+  padding: 40px;
+  border-radius: 10px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 12px 0 25px;
+}
+
+/* RODAPÉ */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 27px 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* CELULAR */
+
+@media(max-width: 650px) {
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .contact-box {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#inicio">PORT<span>FOLIO.</span></a>
+
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="container">
+    <div class="hero" id="inicio">
+
+      <span class="tag">DESENVOLVEDOR FRONT-END INICIANTE</span>
+
+      <h1>
+        Transformando ideias em
+        <span>experiências digitais.</span>
+      </h1>
+
+      <p>
+        Olá! Sou um estudante de desenvolvimento web,
+        interessado em criar sites, interfaces e projetos
+        utilizando HTML, CSS e JavaScript.
+        Estou sempre aprendendo e desenvolvendo novas ideias.
+      </p>
+
+      <div class="buttons">
+        <a href="#projetos" class="btn btn-primary">
+          Ver projetos
+        </a>
+
+        <a href="#sobre" class="btn">
+          Conhecer mais
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <section id="sobre">
+    <div class="container">
+
+      <span class="section-label">01 / SOBRE</span>
+      <h2 class="section-title">Quem sou eu?</h2>
+
+      <p class="description">
+        Sou iniciante na área de desenvolvimento Front-end.
+        Tenho interesse em tecnologia, programação e criação
+        de produtos digitais.
+      </p>
+
+      <div class="about-box">
+        <p>
+          Atualmente estudo HTML5, CSS3 e JavaScript.
+          Meu objetivo é melhorar minhas habilidades,
+          construir projetos próprios e ganhar experiência
+          prática no desenvolvimento web.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="container">
+
+      <span class="section-label">02 / TECNOLOGIAS</span>
+      <h2 class="section-title">Minhas habilidades</h2>
+
+      <p class="description">
+        Tecnologias que estou estudando e utilizando nos meus projetos.
+      </p>
+
+      <div class="skills">
+
+        <div class="skill">
+          <h3>HTML5</h3>
+          <p>Estruturação de páginas, elementos, formulários e conteúdo web.</p>
+        </div>
+
+        <div class="skill">
+          <h3>CSS3</h3>
+          <p>Estilização, layouts, responsividade e interfaces.</p>
+        </div>
+
+        <div class="skill">
+          <h3>JavaScript</h3>
+          <p>Fundamentos de programação e funcionalidades interativas.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="container">
+
+      <span class="section-label">03 / PORTFÓLIO</span>
+      <h2 class="section-title">Projetos em desenvolvimento</h2>
+
+      <div class="projects">
+
+        <article class="project">
+          <div class="project-number">PROJETO 01</div>
+          <h3>Nexus</h3>
+          <p>
+            Projeto de uma plataforma digital com foco em
+            tecnologia, interfaces modernas e desenvolvimento web.
+          </p>
+          <span class="project-status">Em desenvolvimento</span>
+        </article>
+
+        <article class="project">
+          <div class="project-number">PROJETO 02</div>
+          <h3>LipiBR</h3>
+          <p>
+            Projeto experimental de uma linguagem de programação
+            em português e seu ambiente de desenvolvimento.
+          </p>
+          <span class="project-status">Em desenvolvimento</span>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container">
+
+      <span class="section-label">04 / CONTATO</span>
+
+      <div class="contact-box">
+        <h2>Vamos conversar?</h2>
+
+        <p>
+          Estou interessado em conhecer projetos,
+          trocar experiências e desenvolver minhas habilidades.
+        </p>
+
+        <a
+          href="https://github.com/SEU-USUARIO"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Meu GitHub
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> · Portfólio de Desenvolvimento Front-end
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", function(event) {
+    const target = document.querySelector(this.getAttribute("href"));
+
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
